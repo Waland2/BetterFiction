@@ -282,7 +282,8 @@
     };
 
     /** "BetterFiction Bookmarks" in AO3's red menu bar, and in your "Hi, name!" menu after My Bookmarks. */
-    const bookmarksLinks = () => {
+    const bookmarksLinks = (info) => {
+        if (info.bookmarksLink === false) return;
         const item = () => {
             const link = mkEl('a', { href: chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'), textContent: 'BetterFiction Bookmarks' });
             link.prepend(mkEl('img', { src: chrome.runtime.getURL('icons/bookmarks.svg'), width: 16, height: 16, alt: '', className: 'bf-menu-icon' }));
@@ -344,7 +345,7 @@ ul.actions li.bf-note { vertical-align: middle; font-style: italic; }
             if (darkSkin()) document.documentElement.classList.add('bf-dark-skin');
             // Dark mode can be switched on or off while the page is open
             new MutationObserver(repaintIcons).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-            bookmarksLinks();
+            bookmarksLinks(info);
             markBlurbs(info, dir);
             if (current) workPage(info, dir, current);
         } catch (error) {
