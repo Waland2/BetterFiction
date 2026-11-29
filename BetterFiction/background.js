@@ -30,6 +30,7 @@ const primaryFunctions = [
 const secondaryFunctions = [
     'adblock',
     'copy',
+    'bookmarksLink',
     'favoritesLink',
     'followsLink',
     'profileLink',
