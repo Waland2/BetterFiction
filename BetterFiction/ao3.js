@@ -334,10 +334,22 @@ ul.actions li.bf-note { vertical-align: middle; font-style: italic; }
             const workId = workIdFrom(a.getAttribute('href'));
             if (workId) keys.add(key(workId));
         });
-        const [info, dir] = await Promise.all([
+        const [settings, dir] = await Promise.all([
             chrome.storage.sync.get('settings').then((r) => r.settings || {}).catch(() => ({})),
             keys.size ? chrome.storage.local.get([...keys]).catch(() => ({})) : Promise.resolve({}),
         ]);
+        // AO3 has its own Bookmarks settings; one that isn't set yet falls back to the FanFiction.net one
+        const own = (name, ffn) => (settings[name] ?? settings[ffn]);
+        const info = {
+            ...settings,
+            bookmarks: own('ao3Bookmarks', 'bookmarks'),
+            autoSave: own('ao3AutoSave', 'autoSave'),
+            autoBookmarkNew: own('ao3AutoBookmarkNew', 'autoBookmarkNew'),
+            markBookmarks: own('ao3MarkBookmarks', 'markBookmarks'),
+            colorBookmarks: own('ao3ColorBookmarks', 'colorBookmarks'),
+            lastRead: own('ao3LastRead', 'lastRead'),
+            organizer: own('ao3Organizer', 'organizer'),
+        };
         if (info.ao3Enabled === false || !info.bookmarks) return;
         try {
             document.head.append(mkEl('style', { textContent: STYLE }));
