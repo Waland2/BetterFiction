@@ -596,6 +596,40 @@ const loadInfoAndDir = () => {
     ]);
 };
 
+// ---------- Story text: text size, font, width and line spacing (utils/reading.js) ----------
+const storyText = (info) => {
+    const reading = window.BetterFictionReading;
+    if (!reading) return;
+    const panelOn = info.readingPanel !== false;
+    // The saved choices on story pages: everything with the panel on, only the text size with it off
+    if (qs('.storytext')) reading.attach('.storytext', { sizeOnly: !panelOn });
+    if (!panelOn) {
+        // The text size menu next to Follow/Fav, when that's on
+        const follow = qs('.icon-heart');
+        if (info.fontSizer && follow && !qs('#bf-font-size')) {
+            const menu = reading.sizeMenu();
+            menu.id = 'bf-font-size';
+            menu.className = 'pull-right';
+            menu.style.cssText = 'height:30px;margin-right:5px;padding:2px 6px;font-size:12px;border:1px solid #d1d5db;border-radius:6px;background:#fff;';
+            follow.after(menu);
+        }
+        return;
+    }
+    // The site's own story toolbar (+/-, font, width, line spacing, contrast): the Story text panel replaces it
+    const toolbar = qs('.lc .icon-tl-contrast')?.closest('.lc-wrapper');
+    if (toolbar && toolbar.id !== 'pre_story_links') toolbar.style.display = 'none';
+    // The Story text section in the site's Fontastic Panel (the Aa icon in the top bar), on every page
+    const addSection = () => {
+        const body = qs('#_fontastic_ui .modal-body');
+        if (!body || qs('.bf-reading', body)) return;
+        const section = reading.controls();
+        section.style.marginTop = '14px';
+        body.append(mkEl('hr'), section);
+    };
+    addSection();
+    new MutationObserver(addSection).observe(document.body, { childList: true, subtree: true });
+};
+
 const main = async () => {
     const [info, dir] = await loadInfoAndDir();
     if (!dir) return;
@@ -823,6 +857,7 @@ const main = async () => {
 
             repaint();
         }
+        storyText(info);
     } catch (e) {
         console.log("content-script.js did not run correctly, ", e);
     }

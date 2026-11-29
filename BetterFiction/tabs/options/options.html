@@ -162,6 +162,27 @@
                     </span>
                     <input type="checkbox" class="switch" id="adblock" />
                 </label>
+                <label class="row" title="Text size, font (including Literata and Atkinson Hyperlegible), width, line spacing and a dark mode switch in one place: in the site&#x27;s Fontastic Panel (the Aa icon in the top bar) and as Aa Story text in the mobile site&#x27;s More menu. It replaces the site&#x27;s own story text toolbar." for="readingPanel">
+                    <span class="text">
+                        <span class="name">Story text panel</span>
+                        <span class="desc">Text size, font (including Literata and Atkinson Hyperlegible), width, line spacing and a dark mode switch in one place: in the site&#x27;s Fontastic Panel (the Aa icon in the top bar) and as Aa Story text in the mobile site&#x27;s More menu. It replaces the site&#x27;s own story text toolbar.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="readingPanel" />
+                </label>
+                <div class="row field">
+                    <label class="text" for="textSize">
+                        <span class="name">Text size</span>
+                        <span class="desc">The story text size on FanFiction.net. Site default uses the site&#x27;s own size.</span>
+                    </label>
+                    <select id="textSize" class="size-select" data-size-key="fontSize"><option value="0">Site default</option><option value="14">14px</option><option value="16">16px</option><option value="18">18px</option><option value="20">20px</option><option value="22">22px</option><option value="24">24px</option><option value="28">28px</option><option value="32">32px</option></select>
+                </div>
+                <label class="row" title="A text size menu next to Follow/Fav (on the mobile site, above the story). Only shown when the Story text panel is off." for="fontSizer">
+                    <span class="text">
+                        <span class="name">Text size menu</span>
+                        <span class="desc">A text size menu next to Follow/Fav (on the mobile site, above the story). Only shown when the Story text panel is off.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="fontSizer" />
+                </label>
             </div>
         </section>
 
@@ -318,6 +339,20 @@
                         <span class="desc">AO3 bookmarks added by BetterFiction are private, so only you can see them.</span>
                     </span>
                     <input type="checkbox" class="switch" id="ao3BookmarkPrivate" />
+                </label>
+                <div class="row field">
+                    <label class="text" for="ao3TextSize">
+                        <span class="name">Text size</span>
+                        <span class="desc">The work text size on AO3. Until you change it, it&#x27;s the same as on FanFiction.net.</span>
+                    </label>
+                    <select id="ao3TextSize" class="size-select" data-size-key="ao3FontSize"><option value="0">Site default</option><option value="14">14px</option><option value="16">16px</option><option value="18">18px</option><option value="20">20px</option><option value="22">22px</option><option value="24">24px</option><option value="28">28px</option><option value="32">32px</option></select>
+                </div>
+                <label class="row" title="A text size menu in the work&#x27;s menu, next to the bookmark." for="ao3FontSizer">
+                    <span class="text">
+                        <span class="name">Text size menu</span>
+                        <span class="desc">A text size menu in the work&#x27;s menu, next to the bookmark.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="ao3FontSizer" />
                 </label>
             </div>
         </section>
