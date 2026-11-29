@@ -21,6 +21,12 @@ const primaryFunctions = [
     'darkMode',
     'ffnAutoFollow',
     'ffnAutoFavorite',
+    // AO3's own Bookmarks settings (see AO3_SETTINGS)
+    'ao3AutoSave',
+    'ao3AutoBookmarkNew',
+    'ao3MarkBookmarks',
+    'ao3LastRead',
+    'ao3Organizer',
 ];
 
 /**
@@ -43,8 +49,21 @@ const secondaryFunctions = [
     'profileSorts',
     'bigCovers',
     'separateFics',
-    'ao3Enabled'
+    'ao3Enabled',
+    'ao3Bookmarks',
+    'ao3ColorBookmarks'
 ];
+
+// AO3's own settings and the FanFiction.net setting each one starts from
+const AO3_SETTINGS = {
+    ao3Bookmarks: 'bookmarks',
+    ao3AutoSave: 'autoSave',
+    ao3AutoBookmarkNew: 'autoBookmarkNew',
+    ao3MarkBookmarks: 'markBookmarks',
+    ao3ColorBookmarks: 'colorBookmarks',
+    ao3LastRead: 'lastRead',
+    ao3Organizer: 'organizer',
+};
 
 // Default values for primary functions
 const primaryDefaults = {
@@ -54,6 +73,9 @@ const primaryDefaults = {
     groupDescriptions: true,
     styleDescriptions: true,
     organizer: true,
+    ao3MarkBookmarks: true,
+    ao3LastRead: true,
+    ao3Organizer: true,
     dateFormat: "MM/DD/YY",
     dateFormatMode: '',
     customDateFormat: ''
@@ -110,6 +132,10 @@ chrome.runtime.onInstalled.addListener((details) => {
             if (settings.autoBookmarkNew === undefined && settings.autoSave !== undefined) {
                 defaultSettings.autoBookmarkNew = settings.autoSave;
             }
+            // AO3 used the FanFiction.net Bookmarks settings; its own settings start as those, so nothing changes
+            Object.entries(AO3_SETTINGS).forEach(([ao3Setting, ffnSetting]) => {
+                if (settings[ao3Setting] === undefined) defaultSettings[ao3Setting] = defaultSettings[ffnSetting];
+            });
             // "Icons for quick navigation" used to be one switch for both Favorites and Follows
             if (settings.shortcuts !== undefined) {
                 ['favoritesLink', 'followsLink'].forEach((setting) => {
