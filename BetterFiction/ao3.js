@@ -353,4 +353,21 @@ ul.actions li.bf-note { vertical-align: middle; font-style: italic; }
     };
 
     main();
+
+    // ---------- text size on work pages (utils/reading.js) ----------
+    // AO3's own text size (ao3FontSize, which starts as the FanFiction.net one), and an optional text size menu
+    // in the work's menu. Independent of the AO3 bookmark settings.
+    const storyTextSize = async () => {
+        const reading = window.BetterFictionReading;
+        if (!reading || !workIdFrom(location.pathname) || !document.querySelector('#chapters')) return;
+        const { settings = {} } = await chrome.storage.sync.get('settings').catch(() => ({}));
+        if (settings.ao3Enabled === false) return;
+        reading.attach('#chapters .userstuff', { sizeKey: 'ao3FontSize', sizeOnly: true });
+        const nav = document.querySelector('ul.work.navigation.actions');
+        if (!settings.ao3FontSizer || !nav) return;
+        const li = mkEl('li', { className: 'bf-text-size' });
+        li.append(reading.sizeMenu('ao3FontSize'));
+        nav.append(li);
+    };
+    storyTextSize();
 })();
