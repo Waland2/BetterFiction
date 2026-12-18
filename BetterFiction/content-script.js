@@ -16,7 +16,6 @@ const STORY_PAIRS = [['st', 'mystories', 0], ['fs', 'favstories', 1]];
 const SORT_METAS = [['Follows', '.followsvalue'], ['Favs', '.favsvalue']];
 const META_GROUPS = [['fandom'], ['genre', 'language'], ['words', 'posts', 'followers'], ['follows', 'favs', 'reviews'], ['published'], ['status', 'characters']];
 const NOT_DONE_DEFAULT = ['language', 'genre', 'characters'];
-const PH = '{[@p]}';
 const WS_RE = /\s+/;
 const DIGITS_RE = /\d+/g;
 const isGenre = g => GENRES.includes(g);
@@ -102,14 +101,23 @@ const followAndFavourite = async (info, storyId) => {
 };
 let followedThisVisit = false;
 const icon = (d, f, s) => 'data:image/svg+xml;base64,' + btoa(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="${f}" stroke="${s}" stroke-width="2"/></svg>`);
-const bookmarkIconCache = new Map();
+// The bookmark icon as a new SVG element, filled with colour c ('none' for not bookmarked)
+const SVG_NS = 'http://www.w3.org/2000/svg';
 const bookmarkIcon = c => {
-    let r = bookmarkIconCache.get(c);
-    if (r === undefined) {
-        r = `<svg xmlns="http://www.w3.org/2000/svg" class="bf-bookmark-icon" width="24" height="24" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="m6 4v16l6-2 6 2V4z" fill="${c}" stroke="#000000" stroke-width="1.5"/></svg>`;
-        bookmarkIconCache.set(c, r);
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    for (const [k, v] of [['class', 'bf-bookmark-icon'], ['width', '24'], ['height', '24'], ['viewBox', '0 0 24 24'], ['style', 'vertical-align: middle;']]) svg.setAttribute(k, v);
+    const path = document.createElementNS(SVG_NS, 'path');
+    for (const [k, v] of [['d', 'm6 4v16l6-2 6 2V4z'], ['fill', c], ['stroke', '#000000'], ['stroke-width', '1.5']]) path.setAttribute(k, v);
+    svg.append(path);
+    return svg;
+};
+// Replaces the first "from" in el's text (not its markup) with "to"
+const replaceText = (el, from, to) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const i = n.data.indexOf(from);
+        if (i >= 0) { n.data = n.data.slice(0, i) + to + n.data.slice(i + from.length); return; }
     }
-    return r;
 };
 const storyContrast = qs('[title=\'Story Contrast\']');
 const repaint = () => { storyContrast?.click?.(); storyContrast?.click?.(); };
@@ -148,7 +156,6 @@ const mobileUrl = (address) => {
     if (page) return `https://m.fanfiction.net${page[1]}`;
     return `https://m.fanfiction.net${url.pathname}${url.search}${url.hash}`;
 };
-const UNMARKED_HTML = bookmarkIcon('none');
 
 // ---------- dark pages: BetterFiction's dark mode, FanFiction.net's Story Contrast, Dark Reader ----------
 const luminance = (rgb) => {
@@ -221,14 +228,37 @@ const onDarkChange = (fn) => {
 const betterDescription = (info, el) => {
     const desc = qs('.xgray', el);
     if (!desc) return;
-    let html = desc.innerHTML;
-    const ratedIdx = html.indexOf(' - Rated: ');
-    if (ratedIdx >= 0) {
-        const fandom = html.substring(0, ratedIdx);
-        const after = html.substring(ratedIdx + 10);
-        html = 'Fandom: ' + (fandom.startsWith('Crossover - ') ? fandom.slice(11) : fandom).replaceAll(' - ', PH) + ' - Rated: ' + after;
+    // One span per " - " separated item, moving the page's own nodes (like the date spans) into them. The fandom
+    // (before " - Rated: ") stays one item even when its name has " - " in it.
+    const items = [[]];
+    let fandomDone = false;
+    for (const node of [...desc.childNodes]) {
+        if (node.nodeType !== Node.TEXT_NODE) {
+            items[items.length - 1].push(node);
+            fandomDone = true;
+            continue;
+        }
+        let text = node.data;
+        const ratedIdx = fandomDone ? -1 : text.indexOf(' - Rated: ');
+        if (ratedIdx >= 0) {
+            const fandom = text.substring(0, ratedIdx);
+            items[items.length - 1].push('Fandom: ' + (fandom.startsWith('Crossover - ') ? fandom.slice(11) : fandom));
+            items.push([]);
+            text = 'Rated: ' + text.substring(ratedIdx + 10);
+            fandomDone = true;
+        }
+        const parts = text.split(' - ');
+        items[items.length - 1].push(parts[0]);
+        for (let i = 1; i < parts.length; i++) items.push([parts[i]]);
     }
-    desc.innerHTML = html.split(' - ').map(item => `<span>${item}</span>`).join(' - ').replaceAll(PH, ' - ');
+    const descSpans = [];
+    items.forEach((item, i) => {
+        if (i) descSpans.push(' - ');
+        const span = document.createElement('span');
+        span.append(...item.filter(part => part !== ''));
+        descSpans.push(span);
+    });
+    desc.replaceChildren(...descSpans);
 
     let notDoneIdx = 0;
     const spans = desc.children;
@@ -243,9 +273,14 @@ const betterDescription = (info, el) => {
             const mi = META_INFO[meta];
             span.classList.add(mi.cls);
             const start = mi.prefix;
-            const inner = span.innerHTML;
-            if (inner.substring(0, start.length).toLowerCase() === start) {
-                span.innerHTML = `${inner.substring(0, start.length)}<span class='${mi.val}'>${inner.substring(start.length)}</span>`;
+            // "Words: 1,234" -> "Words: <span class='wordsvalue'>1,234</span>"
+            const first = span.firstChild;
+            if (first?.nodeType === Node.TEXT_NODE && first.data.substring(0, start.length).toLowerCase() === start) {
+                const value = document.createElement('span');
+                value.className = mi.val;
+                value.append(first.data.substring(start.length), ...[...span.childNodes].slice(1));
+                first.data = first.data.substring(0, start.length);
+                span.append(value);
             }
         } else {
             if (NOT_DONE_DEFAULT[notDoneIdx] === 'genre' && !text.split('/').every(isGenre)) notDoneIdx++;
@@ -290,16 +325,15 @@ const betterDescription = (info, el) => {
         desc.replaceChildren(...items);
         const status = qs('.statusmeta', desc);
         if (status) {
-            const oldStatusHtml = status.innerHTML;
-            const newStatusHtml = oldStatusHtml.replace('Status: ', '');
-            if (newStatusHtml !== oldStatusHtml) status.innerHTML = newStatusHtml;
+            replaceText(status, 'Status: ', '');
         }
         const rated = qs('.ratedmeta', desc);
         if (rated) {
-            rated.innerHTML = rated.innerHTML.replace('Rated: ', '');
+            replaceText(rated, 'Rated: ', '');
             const ratedValue = qs('.ratedvalue', desc);
             if (ratedValue) {
-                ratedValue.innerHTML = 'Rated: ' + ratedValue.innerHTML.replace('Fiction ', '');
+                replaceText(ratedValue, 'Fiction ', '');
+                ratedValue.prepend('Rated: ');
             }
         }
     }
@@ -397,7 +431,7 @@ let _storyMeta = null;
 const getStoryMeta = (info) => {
     if (_storyMeta) return _storyMeta;
     if (!info.bookmarks) {
-        _storyMeta = { fandom: '', author: '', name: '', unmarked: '' };
+        _storyMeta = { fandom: '', author: '', name: '' };
         return _storyMeta;
     }
     const preLinks = document.querySelectorAll('#pre_story_links a');
@@ -405,7 +439,6 @@ const getStoryMeta = (info) => {
         fandom: preLinks[1]?.textContent || preLinks[0]?.textContent || '',
         author: qs('#profile_top a')?.textContent || '',
         name: document.getElementsByTagName('b')[5]?.textContent || '',
-        unmarked: UNMARKED_HTML,
     };
     return _storyMeta;
 };
@@ -440,7 +473,7 @@ const createStory = (info, dir, id, chapters, selects, texts, follow, entire = f
     const baseClass = lastText.className;
     let orgAdded = !!document.getElementById('organizer-status-selecter');
 
-    const { fandom, author, name, unmarked } = getStoryMeta(info);
+    const { fandom, author, name } = getStoryMeta(info);
 
     const makeSeparator = (ch) => {
         const sep = mkEl('span', {
@@ -465,7 +498,6 @@ const createStory = (info, dir, id, chapters, selects, texts, follow, entire = f
 
             const btn = mkEl('button', {
                 type: 'button', className: 'btn pull-right bookmark', title: 'bookmark',
-                innerHTML: entry?.chapter === ch ? bookmarkIcon(getBookmarkColor(info, dir, id, chapters, ch)) : unmarked,
                 id: `bookmark${ch}`, style: 'height: 30px;',
                 onclick: async function() {
                     const event = arguments[0]; // the click: isTrusted when you tapped it, not when automatic bookmarking did
@@ -477,9 +509,9 @@ const createStory = (info, dir, id, chapters, selects, texts, follow, entire = f
                         const saved = result.bookmark;
                         if (saved) dir[id] = saved;
                         else delete dir[id];
-                        this.innerHTML = unmarked;
+                        this.replaceChildren(bookmarkIcon('none'));
                         const marked = document.getElementById(`bookmark${saved?.chapter}`);
-                        if (marked) marked.innerHTML = bookmarkIcon(getBookmarkColor(info, dir, id, chapters, saved.chapter));
+                        if (marked) marked.replaceChildren(bookmarkIcon(getBookmarkColor(info, dir, id, chapters, saved.chapter)));
                         go.style.display = saved?.chapter ? '' : 'none';
                         if (orgSelector) {
                             orgSelector.style.display = saved?.status ? 'inline-flex' : 'none';
@@ -490,10 +522,10 @@ const createStory = (info, dir, id, chapters, selects, texts, follow, entire = f
                         return;
                     }
                     const previousButton = document.getElementById(`bookmark${dirEntry?.chapter || 0}`);
-                    if (previousButton) previousButton.innerHTML = unmarked;
+                    if (previousButton) previousButton.replaceChildren(bookmarkIcon('none'));
                     const bm = { chapter: ch, chapters, id, fandom, author, storyName: name, addTime: dirEntry?.addTime || new Date().toISOString(), status: getBookmarkStatus(info, dirEntry?.status) };
                     dir[id] = bm;
-                    this.innerHTML = bookmarkIcon(getBookmarkColor(info, dir, id, chapters, ch));
+                    this.replaceChildren(bookmarkIcon(getBookmarkColor(info, dir, id, chapters, ch)));
                     go.style.display = '';
                     if (orgSelector) orgSelector.style.display = '';
                     bm.message = 'set-bookmark';
@@ -507,6 +539,7 @@ const createStory = (info, dir, id, chapters, selects, texts, follow, entire = f
                     }
                 }
             });
+            btn.append(bookmarkIcon(entry?.chapter === ch ? getBookmarkColor(info, dir, id, chapters, ch) : 'none'));
             sep.children[1]?.after(btn);
         }
         if (!orgAdded && selects[0]) {
@@ -761,7 +794,7 @@ const main = async () => {
                         sendMsg({ message: 'set-bookmark', id: storyId, chapters: ch, existingOnly: true });
                     }
                     el.classList.add('bf-marked');
-                    qs('div', el)?.insertAdjacentHTML('beforebegin',
+                    qs('div', el)?.before(
                         bookmarkIcon(getBookmarkColor(info, dir, storyId, ch, storyEntry.chapter)));
                 }
             }
