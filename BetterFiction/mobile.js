@@ -570,6 +570,13 @@
             run();
         };
 
+        // Story text: the saved choices on the story (only the text size when the Story text panel is off), and the
+        // text size menu in the bar when the panel is off and the menu is on
+        const reading = window.BetterFictionReading;
+        if (reading) {
+            reading.attach('.storycontent', { sizeOnly: info.readingPanel === false });
+            if (info.readingPanel === false && info.fontSizer) bar.append(reading.sizeMenu());
+        }
         if (info.bookmarks && (info.ffnAutoFollow || info.ffnAutoFavorite)) bar.append(note);
         if (bar.childNodes.length) storyBox.before(bar);
 
@@ -619,6 +626,8 @@
 #bf-chapter-nav { margin: 8px 0; }
 #bf-menu { width: 100%; text-align: center; }
 #bf-menu img { vertical-align: middle; margin-right: 6px; border-radius: 3px; }
+#bf-story-text-panel { margin: 8px 10px 4px; padding: 10px 12px; border: 1px solid #999; border-radius: 8px; }
+#bf-story-text-panel[hidden] { display: none; }
 .bf-more { font-size: 18px !important; font-weight: 600; padding: 8px 16px !important; margin: 4px 6px;
     border: 1px solid #999; border-radius: 8px; cursor: pointer; line-height: 1.2; }
 #bf-filters { text-align: center; margin: 6px 0 10px; }
@@ -684,6 +693,35 @@
         (drop.firstElementChild || drop).append(mkEl('hr'), row);
     };
 
+    /**
+     * "Aa Story text" in the More menu: text size, font, width, line spacing and dark mode (utils/reading.js),
+     * in the menu's BetterFiction row (or its own row when all the links are off).
+     * @param {Object} info
+     */
+    const storyTextMenu = (info) => {
+        const reading = window.BetterFictionReading;
+        const drop = document.querySelector('#t_drop');
+        if (!reading || info.readingPanel === false || !drop || drop.querySelector('#bf-story-text')) return;
+        let row = drop.querySelector('#bf-menu');
+        if (!row) {
+            row = mkEl('div', { id: 'bf-menu' });
+            (drop.firstElementChild || drop).append(mkEl('hr'), row);
+        } else {
+            row.append(' ');
+        }
+        const open = mkEl('button', { type: 'button', className: 'btn', id: 'bf-story-text', textContent: 'Aa Story text' });
+        open.setAttribute('aria-expanded', 'false');
+        const panel = reading.controls();
+        panel.id = 'bf-story-text-panel';
+        panel.hidden = true;
+        open.addEventListener('click', () => {
+            panel.hidden = !panel.hidden;
+            open.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+        row.append(open);
+        row.after(panel);
+    };
+
     /** Makes the site's small "More" button bigger and easier to tap. */
     const biggerMoreButton = () => {
         const more = document.querySelector('[onclick*="t_drop"]');
@@ -727,6 +765,7 @@
                 });
             }
             moreMenu(info, profileUrl);
+            storyTextMenu(info);
             if (info.mobileBigMore) biggerMoreButton();
             if (info.mobileFiltersTop) filtersToTop();
             storyLists(info, dir);

@@ -176,3 +176,20 @@ document.getElementById('backup-load').addEventListener('click', () => {
             showBackupMessage(error.message, true);
         });
 });
+
+// Text size menus (Story text, utils/reading.js): saved on their own, like on story pages, so open stories change
+// straight away. AO3's size starts as the FanFiction.net one until it's set.
+document.querySelectorAll('select[data-size-key]').forEach((select) => {
+    const key = select.dataset.sizeKey;
+    chrome.storage.sync.get([key, 'fontSize'])
+        .then((values) => {
+            const px = String(Number(values[key] ?? values.fontSize) || 0);
+            select.value = select.querySelector(`option[value="${px}"]`) ? px : '0';
+        })
+        .catch(() => {});
+    select.addEventListener('change', () => {
+        chrome.storage.sync.set({ [key]: Number(select.value) }).catch((error) => {
+            console.error('Failed to save the text size:', error);
+        });
+    });
+});

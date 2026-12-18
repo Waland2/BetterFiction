@@ -12,7 +12,8 @@
  */
 (() => {
     const DELETED = '__bf_deleted'; // { storyKey: ISO date it was removed }
-    const SYNC_KEYS = ['settings', 'profileUrl'];
+    // Settings, your profile address, and the Story text choices (utils/reading.js)
+    const SYNC_KEYS = ['settings', 'profileUrl', 'fontSize', 'ao3FontSize', 'readingFont', 'readingWidth', 'readingLineHeight'];
     const FILE_NAME = 'betterfiction-backup.json';
 
     /** A story as BetterFiction stores it: a FanFiction.net story id or "ao3-<work id>", with sane values. */
@@ -128,6 +129,10 @@
             SYNC_KEYS.forEach((key) => { if (key in parsed.settings) values[key] = parsed.settings[key]; });
             if (values.settings && (typeof values.settings !== 'object' || Array.isArray(values.settings))) delete values.settings;
             if (typeof values.profileUrl !== 'string') delete values.profileUrl;
+            ['fontSize', 'ao3FontSize', 'readingWidth', 'readingLineHeight'].forEach((key) => {
+                if (key in values && typeof values[key] !== 'number') delete values[key];
+            });
+            if ('readingFont' in values && typeof values.readingFont !== 'string') delete values.readingFont;
             if (values.settings) {
                 const { settings: current = {} } = await chrome.storage.sync.get('settings');
                 values.settings = { ...current, ...values.settings };
