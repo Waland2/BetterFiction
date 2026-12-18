@@ -175,3 +175,46 @@ label {
 .checkbox-label * {
     box-sizing: inherit;
 }
+
+/* Quick actions */
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.quick-button {
+    flex: 1 1 auto;
+    padding: 7px 10px;
+    border: 1px solid #4a4a4a;
+    border-radius: 6px;
+    background-color: #282828;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.quick-button:hover {
+    border-color: #741bfb;
+}
+
+.quick-button.primary {
+    border-color: #741bfb;
+    background-color: #741bfb;
+    font-weight: 700;
+}
+
+.quick-button.primary:hover {
+    background-color: #5200cc;
+}
+
+.quick-button:focus-visible {
+    outline: 2px solid #a2d5ff;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
