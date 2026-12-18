@@ -670,7 +670,7 @@
             info.followsLink && missing('/m/a_story.php') && ['Followed Stories', `${SITE}/m/a_story.php`],
             info.profileLink && PROFILE_URL_RE.test(profileUrl || '')
                 && ['My Profile', profileUrl.replace('https://www.fanfiction.net', SITE)],
-            info.bookmarks && ['Bookmarks', chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'), chrome.runtime.getURL('icons/bookmarks.svg')],
+            info.bookmarks && info.bookmarksLink !== false && ['Bookmarks', chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'), chrome.runtime.getURL('icons/bookmarks.svg')],
             info.siteSwitch && ['Desktop site', desktopUrl()],
         ].filter(Boolean);
         if (!items.length) return;

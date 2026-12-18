@@ -610,7 +610,8 @@ const main = async () => {
         }));
 
         const topMenu = qs('div div');
-        if (topMenu && (info.bookmarks || info.favoritesLink || info.followsLink || info.profileLink)) {
+        const bookmarksLink = info.bookmarks && info.bookmarksLink !== false;
+        if (topMenu && (bookmarksLink || info.favoritesLink || info.followsLink || info.profileLink)) {
             const frag = document.createDocumentFragment();
             const add = (name, ico, link, style = '', newTab = true) => {
                 const anchor = mkEl('a', {
@@ -626,7 +627,7 @@ const main = async () => {
                 span.appendChild(anchor);
                 return frag.appendChild(span);
             };
-            if (info.bookmarks) add('Bookmarks', chrome.runtime.getURL('icons/bookmarks.svg'), chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'));
+            if (bookmarksLink) add('Bookmarks', chrome.runtime.getURL('icons/bookmarks.svg'), chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'));
             if (info.favoritesLink) add('Favorites', icon('m12 21-7-7C-6 4 10 0 12 6c2-6 18-1 7 8z', '#fff', 'none'), 'https://www.fanfiction.net/favorites/story.php');
             if (info.followsLink) add('Alerts', icon('M7 4h2l3 1 10-1 1 1v14H1V5zM3 6v11h8V7C9 6 5 6 3 7m10-1v11h8V6zm7-6q1 8-1 11s-3 4-5 5q-1-9 1-11', '#fff', 'none'), 'https://www.fanfiction.net/alert/story.php');
             if (info.profileLink) {
