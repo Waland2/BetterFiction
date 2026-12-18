@@ -37,6 +37,11 @@ main {
     padding: 24px 16px 48px;
 }
 
+/* Wide enough for all the table's columns (ID to Options), so Time and Options aren't cut off */
+.table-view main {
+    max-width: 1120px;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -256,7 +261,7 @@ select:focus-visible {
 
 .table th,
 .table td {
-    padding: 10px 12px;
+    padding: 10px;
     border-bottom: 1px solid var(--rule);
     text-align: left;
     vertical-align: middle;
@@ -307,6 +312,7 @@ select:focus-visible {
     text-decoration: underline;
 }
 
+.table td:first-child,
 .date-cell,
 .options-cell {
     white-space: nowrap;

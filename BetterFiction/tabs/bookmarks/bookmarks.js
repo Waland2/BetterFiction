@@ -327,6 +327,8 @@ const render = () => {
     (view === 'table' ? listEl : rowsEl).replaceChildren();
     tableWrapEl.hidden = view !== 'table' || shown.length === 0;
     listEl.hidden = view !== 'cards';
+    // The table's 8 columns need more room than the cards
+    document.body.classList.toggle('table-view', view === 'table');
     viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     showSortState();
 
