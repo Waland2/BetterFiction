@@ -26,7 +26,7 @@
         </header>
 
         <section aria-labelledby="section-appearance">
-            <h2 id="section-appearance">Appearance</h2>
+            <h2 id="section-appearance">General</h2>
             <div class="panel">
                 <label class="row" title="Gives FanFiction.net a dark grey background with light text, on every page. Story details keep their colours, lightened to stay readable. On AO3 it's used with AO3&#x27;s Default skin only: if you&#x27;ve chosen another skin, AO3 is left as it is." for="darkMode">
                     <span class="text">
@@ -34,6 +34,13 @@
                         <span class="desc">Gives FanFiction.net a dark grey background with light text, on every page. Story details keep their colours, lightened to stay readable. On AO3 it's used with AO3&#x27;s Default skin only: if you&#x27;ve chosen another skin, AO3 is left as it is.</span>
                     </span>
                     <input type="checkbox" class="switch" id="darkMode" />
+                </label>
+                <label class="row" title="Removes ads from pages." for="adblock">
+                    <span class="text">
+                        <span class="name">Block ads</span>
+                        <span class="desc">Removes ads from pages.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="adblock" />
                 </label>
             </div>
         </section>
@@ -62,41 +69,6 @@
                     </span>
                     <input type="checkbox" class="switch" id="autoBookmarkNew" />
                 </label>
-                <label class="row" title="When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Follows on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in." for="ffnAutoFollow">
-                    <span class="text">
-                        <span class="name">Also follow the story</span>
-                        <span class="desc">When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Follows on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="ffnAutoFollow" />
-                </label>
-                <label class="row" title="When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Favorites on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in." for="ffnAutoFavorite">
-                    <span class="text">
-                        <span class="name">Also favourite the story</span>
-                        <span class="desc">When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Favorites on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="ffnAutoFavorite" />
-                </label>
-                <label class="row" title="Highlights stories you&#x27;ve bookmarked in search results and story lists." for="markBookmarks">
-                    <span class="text">
-                        <span class="name">Mark bookmarked stories</span>
-                        <span class="desc">Highlights stories you&#x27;ve bookmarked in search results and story lists.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="markBookmarks" />
-                </label>
-                <label class="row" title="Colours each bookmark by its reading status: blue for Reading, orange for Planned, green for Completed, red for Dropped (with automatic status, by how far you are). When off, every bookmark is green. Needs Reading status." for="colorBookmarks">
-                    <span class="text">
-                        <span class="name">Colour bookmarks by status</span>
-                        <span class="desc">Colours each bookmark by its reading status: blue for Reading, orange for Planned, green for Completed, red for Dropped (with automatic status, by how far you are). When off, every bookmark is green. Needs Reading status.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="colorBookmarks" />
-                </label>
-                <label class="row" title="Shows “Last read: N” after the word count in a story's details, as a link to that chapter." for="lastRead">
-                    <span class="text">
-                        <span class="name">Show last read chapter</span>
-                        <span class="desc">Shows “Last read: N” after the word count in a story's details, as a link to that chapter.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="lastRead" />
-                </label>
                 <label class="row" title="Lets you set a status for each bookmarked story, shown by the bookmark&#x27;s colour." for="organizer">
                     <span class="text">
                         <span class="name">Reading status</span>
@@ -111,57 +83,47 @@
                     </span>
                     <input type="checkbox" class="switch" id="autoStatus" disabled />
                 </label>
-            </div>
-        </section>
-
-        <section aria-labelledby="section-backup">
-            <h2 id="section-backup">Backup and sync</h2>
-            <div class="panel">
-                <div class="row field">
+                <label class="row" title="Colours each bookmark by its reading status: blue for Reading, orange for Planned, green for Completed, red for Dropped (with automatic status, by how far you are). When off, every bookmark is green. Needs Reading status." for="colorBookmarks">
                     <span class="text">
-                        <span class="name">Backup file</span>
-                        <span class="desc">Your bookmarks and settings in one file, to move them to another device or browser: save a backup into a cloud folder (like Google Drive), then load it on the other one. Loading keeps the most recent change for each story, removes stories you removed on the other device, and replaces the settings.</span>
+                        <span class="name">Colour bookmarks by status</span>
+                        <span class="desc">Colours each bookmark by its reading status: blue for Reading, orange for Planned, green for Completed, red for Dropped (with automatic status, by how far you are). When off, every bookmark is green. Needs Reading status.</span>
                     </span>
-                    <div class="backup-buttons">
-                        <button type="button" class="button" id="backup-save">Save backup</button>
-                        <button type="button" class="button" id="backup-load">Load backup</button>
-                    </div>
-                    <p id="backup-message" class="field-message" role="status"></p>
-                </div>
+                    <input type="checkbox" class="switch" id="colorBookmarks" />
+                </label>
+                <label class="row" title="Highlights stories you&#x27;ve bookmarked in search results and story lists." for="markBookmarks">
+                    <span class="text">
+                        <span class="name">Mark bookmarked stories</span>
+                        <span class="desc">Highlights stories you&#x27;ve bookmarked in search results and story lists.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="markBookmarks" />
+                </label>
+                <label class="row" title="Shows “Last read: N” after the word count in a story's details, as a link to that chapter." for="lastRead">
+                    <span class="text">
+                        <span class="name">Show last read chapter</span>
+                        <span class="desc">Shows “Last read: N” after the word count in a story's details, as a link to that chapter.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="lastRead" />
+                </label>
+                <label class="row" title="When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Follows on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in." for="ffnAutoFollow">
+                    <span class="text">
+                        <span class="name">Also follow the story</span>
+                        <span class="desc">When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Follows on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="ffnAutoFollow" />
+                </label>
+                <label class="row" title="When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Favorites on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in." for="ffnAutoFavorite">
+                    <span class="text">
+                        <span class="name">Also favourite the story</span>
+                        <span class="desc">When you tap the bookmark on a story that isn&#x27;t in your bookmarks yet, it&#x27;s also added to your Favorites on FanFiction.net. Never for automatic bookmarking. Needs you to be signed in.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="ffnAutoFavorite" />
+                </label>
             </div>
         </section>
 
         <section aria-labelledby="section-1">
             <h2 id="section-1">Reading a story</h2>
             <div class="panel">
-                <label class="row" title="Adds a button that loads every chapter onto one page." for="entireWork">
-                    <span class="text">
-                        <span class="name">Entire work button</span>
-                        <span class="desc">Adds a button that loads every chapter onto one page.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="entireWork" />
-                </label>
-                <label class="row" title="Shows each chapter&#x27;s word count in the chapter menu." for="wordCounter">
-                    <span class="text">
-                        <span class="name">Words per chapter</span>
-                        <span class="desc">Shows each chapter&#x27;s word count in the chapter menu.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="wordCounter" />
-                </label>
-                <label class="row" title="Lets you select and copy story text." for="copy">
-                    <span class="text">
-                        <span class="name">Allow copying text</span>
-                        <span class="desc">Lets you select and copy story text.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="copy" />
-                </label>
-                <label class="row" title="Removes ads from pages." for="adblock">
-                    <span class="text">
-                        <span class="name">Block ads</span>
-                        <span class="desc">Removes ads from pages.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="adblock" />
-                </label>
                 <label class="row" title="Text size, font (including Literata and Atkinson Hyperlegible), width, line spacing and a dark mode switch in one place: in the site&#x27;s Fontastic Panel (the Aa icon in the top bar) and as Aa Story text in the mobile site&#x27;s More menu. It replaces the site&#x27;s own story text toolbar." for="readingPanel">
                     <span class="text">
                         <span class="name">Story text panel</span>
@@ -182,6 +144,27 @@
                         <span class="desc">A text size menu next to Follow/Fav (on the mobile site, above the story). Only shown when the Story text panel is off.</span>
                     </span>
                     <input type="checkbox" class="switch" id="fontSizer" />
+                </label>
+                <label class="row" title="Adds a button that loads every chapter onto one page." for="entireWork">
+                    <span class="text">
+                        <span class="name">Entire work button</span>
+                        <span class="desc">Adds a button that loads every chapter onto one page.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="entireWork" />
+                </label>
+                <label class="row" title="Shows each chapter&#x27;s word count in the chapter menu." for="wordCounter">
+                    <span class="text">
+                        <span class="name">Words per chapter</span>
+                        <span class="desc">Shows each chapter&#x27;s word count in the chapter menu.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="wordCounter" />
+                </label>
+                <label class="row" title="Lets you select and copy story text." for="copy">
+                    <span class="text">
+                        <span class="name">Allow copying text</span>
+                        <span class="desc">Lets you select and copy story text.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="copy" />
                 </label>
             </div>
         </section>
@@ -247,33 +230,6 @@
             </div>
         </section>
 
-        <section aria-labelledby="section-mobile">
-            <h2 id="section-mobile">Mobile site</h2>
-            <div class="panel">
-                <label class="row" title="On story lists, the filters move from the bottom of the page to the top, behind a Filters button." for="mobileFiltersTop">
-                    <span class="text">
-                        <span class="name">Filters at the top</span>
-                        <span class="desc">On story lists, the filters move from the bottom of the page to the top, behind a Filters button.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="mobileFiltersTop" />
-                </label>
-                <label class="row" title="First, Prev and Next chapter links above the story, so you don&#x27;t have to scroll to the end to move on." for="mobileChapterNav">
-                    <span class="text">
-                        <span class="name">Chapter links above the story</span>
-                        <span class="desc">First, Prev and Next chapter links above the story, so you don&#x27;t have to scroll to the end to move on.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="mobileChapterNav" />
-                </label>
-                <label class="row" title="Makes the site&#x27;s small More button bigger and easier to tap." for="mobileBigMore">
-                    <span class="text">
-                        <span class="name">Bigger More button</span>
-                        <span class="desc">Makes the site&#x27;s small More button bigger and easier to tap.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="mobileBigMore" />
-                </label>
-            </div>
-        </section>
-
         <section aria-labelledby="section-3">
             <h2 id="section-3">Top bar</h2>
             <div class="panel">
@@ -313,12 +269,39 @@
                     <input type="url" id="profileUrl" class="wide" placeholder="https://www.fanfiction.net/u/1234567/YourName" autocomplete="off" spellcheck="false" />
                     <p id="profileUrlMessage" class="field-message" role="status"></p>
                 </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="section-mobile">
+            <h2 id="section-mobile">Mobile site</h2>
+            <div class="panel">
                 <label class="row" title="The site&#x27;s Mobile Edition button opens the page you&#x27;re on, instead of the mobile home page. On the mobile site, the More menu gets a Desktop site link to the page you&#x27;re on." for="siteSwitch">
                     <span class="text">
                         <span class="name">Mobile Edition keeps your page</span>
                         <span class="desc">The site&#x27;s Mobile Edition button opens the page you&#x27;re on, instead of the mobile home page. On the mobile site, the More menu gets a Desktop site link to the page you&#x27;re on.</span>
                     </span>
                     <input type="checkbox" class="switch" id="siteSwitch" />
+                </label>
+                <label class="row" title="On story lists, the filters move from the bottom of the page to the top, behind a Filters button." for="mobileFiltersTop">
+                    <span class="text">
+                        <span class="name">Filters at the top</span>
+                        <span class="desc">On story lists, the filters move from the bottom of the page to the top, behind a Filters button.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="mobileFiltersTop" />
+                </label>
+                <label class="row" title="First, Prev and Next chapter links above the story, so you don&#x27;t have to scroll to the end to move on." for="mobileChapterNav">
+                    <span class="text">
+                        <span class="name">Chapter links above the story</span>
+                        <span class="desc">First, Prev and Next chapter links above the story, so you don&#x27;t have to scroll to the end to move on.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="mobileChapterNav" />
+                </label>
+                <label class="row" title="Makes the site&#x27;s small More button bigger and easier to tap." for="mobileBigMore">
+                    <span class="text">
+                        <span class="name">Bigger More button</span>
+                        <span class="desc">Makes the site&#x27;s small More button bigger and easier to tap.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="mobileBigMore" />
                 </label>
             </div>
         </section>
@@ -354,12 +337,12 @@
                     </span>
                     <input type="checkbox" class="switch" id="ao3AutoBookmarkNew" />
                 </label>
-                <label class="row" title="Highlights works you&#x27;ve bookmarked in search results and lists." for="ao3MarkBookmarks">
+                <label class="row" title="Lets you set a status for each bookmarked work, shown by the bookmark&#x27;s colour." for="ao3Organizer">
                     <span class="text">
-                        <span class="name">Mark bookmarked works</span>
-                        <span class="desc">Highlights works you&#x27;ve bookmarked in search results and lists.</span>
+                        <span class="name">Reading status</span>
+                        <span class="desc">Lets you set a status for each bookmarked work, shown by the bookmark&#x27;s colour.</span>
                     </span>
-                    <input type="checkbox" class="switch" id="ao3MarkBookmarks" />
+                    <input type="checkbox" class="switch" id="ao3Organizer" />
                 </label>
                 <label class="row" title="Colours each bookmark by its reading status (with automatic status, by how far you are). When off, every bookmark is green." for="ao3ColorBookmarks">
                     <span class="text">
@@ -368,19 +351,19 @@
                     </span>
                     <input type="checkbox" class="switch" id="ao3ColorBookmarks" />
                 </label>
+                <label class="row" title="Highlights works you&#x27;ve bookmarked in search results and lists." for="ao3MarkBookmarks">
+                    <span class="text">
+                        <span class="name">Mark bookmarked works</span>
+                        <span class="desc">Highlights works you&#x27;ve bookmarked in search results and lists.</span>
+                    </span>
+                    <input type="checkbox" class="switch" id="ao3MarkBookmarks" />
+                </label>
                 <label class="row" title="Shows “Last read: N” in a work&#x27;s stats, as a link to that chapter." for="ao3LastRead">
                     <span class="text">
                         <span class="name">Show last read chapter</span>
                         <span class="desc">Shows “Last read: N” in a work&#x27;s stats, as a link to that chapter.</span>
                     </span>
                     <input type="checkbox" class="switch" id="ao3LastRead" />
-                </label>
-                <label class="row" title="Lets you set a status for each bookmarked work, shown by the bookmark&#x27;s colour." for="ao3Organizer">
-                    <span class="text">
-                        <span class="name">Reading status</span>
-                        <span class="desc">Lets you set a status for each bookmarked work, shown by the bookmark&#x27;s colour.</span>
-                    </span>
-                    <input type="checkbox" class="switch" id="ao3Organizer" />
                 </label>
                 <label class="row" title="When you tap the bookmark button on a work, it&#x27;s also added to your AO3 bookmarks, with empty notes (only if it isn&#x27;t bookmarked there yet)." for="ao3AutoBookmark">
                     <span class="text">
@@ -410,6 +393,23 @@
                     </span>
                     <input type="checkbox" class="switch" id="ao3FontSizer" />
                 </label>
+            </div>
+        </section>
+
+        <section aria-labelledby="section-backup">
+            <h2 id="section-backup">Backup and sync</h2>
+            <div class="panel">
+                <div class="row field">
+                    <span class="text">
+                        <span class="name">Backup file</span>
+                        <span class="desc">Your bookmarks and settings in one file, to move them to another device or browser: save a backup into a cloud folder (like Google Drive), then load it on the other one. Loading keeps the most recent change for each story, removes stories you removed on the other device, and replaces the settings.</span>
+                    </span>
+                    <div class="backup-buttons">
+                        <button type="button" class="button" id="backup-save">Save backup</button>
+                        <button type="button" class="button" id="backup-load">Load backup</button>
+                    </div>
+                    <p id="backup-message" class="field-message" role="status"></p>
+                </div>
             </div>
         </section>
 
