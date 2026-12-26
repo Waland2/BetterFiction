@@ -53,7 +53,10 @@
     },
     "browser_specific_settings": {
         "gecko": {
-            "id": "addon@BetterFiction.com"
+            "id": "addon@BetterFiction.com",
+            "data_collection_permissions": {
+                "required": ["none"]
+            }
         }
     }
 }

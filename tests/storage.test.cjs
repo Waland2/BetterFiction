@@ -259,7 +259,7 @@ test('moving a bookmark sends only a save and preserves its original added date'
     assert.ok(start >= 0 && end > start);
     const messages = [];
     let clicked = false;
-    const previousButton = { click: () => { clicked = true; } };
+    const previousButton = { click: () => { clicked = true; }, replaceChildren() {} };
     const dir = { '123': structuredClone(record) };
     const context = vm.createContext({
         dir, id: '123', ch: 8, chapters: 20, fandom: '', author: '', name: 'Test',
@@ -268,7 +268,7 @@ test('moving a bookmark sends only a save and preserves its original added date'
         getBookmarkStatus: (info, status) => status, getBookmarkColor() {}, bookmarkIcon() {},
         sendMsg: message => messages.push(message), showLastRead() {}, qs() {},
     });
-    await vm.runInContext('(' + source.slice(start + 'onclick: '.length, end) + '\n}).call({})', context);
+    await vm.runInContext('(' + source.slice(start + 'onclick: '.length, end) + '\n}).call({ replaceChildren() {} })', context);
     assert.equal(clicked, false);
     assert.deepEqual(messages.map(message => message.message), ['set-bookmark']);
     assert.equal(messages[0].addTime, record.addTime);
