@@ -286,7 +286,11 @@
         if (info.bookmarksLink === false) return;
         const item = () => {
             const link = mkEl('a', { href: chrome.runtime.getURL('tabs/bookmarks/bookmarks.html'), textContent: 'BetterFiction Bookmarks' });
-            link.prepend(mkEl('img', { src: chrome.runtime.getURL('icons/bookmarks.svg'), width: 16, height: 16, alt: '', className: 'bf-menu-icon' }));
+            // The icon in the link's own colour: white in the red menu bar, the menu's text colour in the Hi menu
+            const icon = mkEl('span', { className: 'bf-menu-icon' });
+            icon.setAttribute('aria-hidden', 'true');
+            icon.style.setProperty('--bf-icon', `url("${chrome.runtime.getURL('icons/bookmarks.svg')}")`);
+            link.prepend(icon);
             const li = mkEl('li', { className: 'bf-bookmarks-link' });
             li.append(link);
             return li;
@@ -308,7 +312,8 @@ ul.actions li.bf-status { display: inline-flex; align-items: center; gap: 6px; v
 ul.actions li.bf-status select { width: auto; min-width: 0; }
 li.blurb.bf-marked { background-color: rgba(24, 144, 255, 0.13) !important; }
 .bf-dark-skin li.blurb.bf-marked, .bf-ao3-dark li.blurb.bf-marked { background-color: rgba(0, 40, 90, 0.35) !important; }
-.bf-menu-icon { display: inline; vertical-align: -3px; margin-right: 5px; border-radius: 3px; }
+.bf-bookmarks-link .bf-menu-icon { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: 5px;
+    color: inherit !important; background-color: currentColor !important; -webkit-mask: var(--bf-icon) center / contain no-repeat; mask: var(--bf-icon) center / contain no-repeat; }
 ul.actions li.bf-note { vertical-align: middle; font-style: italic; }
 .bf-mark { margin-right: 4px; vertical-align: -3px; }
 `;

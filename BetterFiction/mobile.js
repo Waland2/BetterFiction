@@ -625,7 +625,9 @@
 .bf-note { font-size: 14px; opacity: 0.85; }
 #bf-chapter-nav { margin: 8px 0; }
 #bf-menu { width: 100%; text-align: center; }
-#bf-menu img { vertical-align: middle; margin-right: 6px; border-radius: 3px; }
+#bf-menu .bf-menu-icon { display: inline-block; width: 18px; height: 18px; vertical-align: middle; margin-right: 6px;
+    color: inherit !important; background-color: currentColor !important;
+    -webkit-mask: var(--bf-icon) center / contain no-repeat; mask: var(--bf-icon) center / contain no-repeat; }
 #bf-story-text-panel { margin: 8px 10px 4px; padding: 10px 12px; border: 1px solid #999; border-radius: 8px; }
 #bf-story-text-panel[hidden] { display: none; }
 .bf-more { font-size: 18px !important; font-weight: 600; padding: 8px 16px !important; margin: 4px 6px;
@@ -686,7 +688,13 @@
         const row = mkEl('div', { id: 'bf-menu' });
         items.forEach(([text, href, image], i) => {
             const link = mkEl('a', { className: 'btn', href });
-            if (image) link.append(mkEl('img', { src: image, width: 18, height: 18, alt: '' }));
+            if (image) {
+                // The icon in the link's own colour (the picture itself is white, for the desktop site's dark top bar)
+                const icon = mkEl('span', { className: 'bf-menu-icon' });
+                icon.setAttribute('aria-hidden', 'true');
+                icon.style.setProperty('--bf-icon', `url("${image}")`);
+                link.append(icon);
+            }
             link.append(text);
             row.append(...(i ? [' ', link] : [link]));
         });
@@ -709,12 +717,21 @@
         } else {
             row.append(' ');
         }
-        const open = mkEl('button', { type: 'button', className: 'btn', id: 'bf-story-text', textContent: 'Aa Story text' });
+        // A link like the menu's other ones (Bookmarks, Desktop site), so the site styles it the same; it opens the panel
+        // instead of going anywhere
+        const open = mkEl('a', { className: 'btn', id: 'bf-story-text', textContent: 'Aa Story text', href: '#bf-story-text-panel' });
+        open.setAttribute('role', 'button');
         open.setAttribute('aria-expanded', 'false');
+        open.addEventListener('keydown', (event) => {
+            if (event.key !== ' ') return; // Enter already clicks a link
+            event.preventDefault();
+            open.click();
+        });
         const panel = reading.controls();
         panel.id = 'bf-story-text-panel';
         panel.hidden = true;
-        open.addEventListener('click', () => {
+        open.addEventListener('click', (event) => {
+            event.preventDefault();
             panel.hidden = !panel.hidden;
             open.setAttribute('aria-expanded', String(!panel.hidden));
         });
